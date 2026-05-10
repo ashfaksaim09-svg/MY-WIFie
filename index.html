@@ -1,0 +1,736 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>For My Qalbi 🤍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;600;700&family=Parisienne&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff0f5 0%, #fce4ec 25%, #f3e5f5 50%, #fce4ec 75%, #fff0f5 100%);
+            overflow-x: hidden;
+            font-family: 'Lato', sans-serif;
+            position: relative;
+        }
+
+        /* ========== ANIMATED BACKGROUND ========== */
+        .bg-gradient {
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(255,182,193,0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(216,191,216,0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255,240,245,0.6) 0%, transparent 70%),
+                linear-gradient(135deg, #fff0f5, #fce4ec, #f3e5f5);
+            animation: bgShift 8s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes bgShift {
+            0% { filter: hue-rotate(0deg) brightness(1); }
+            100% { filter: hue-rotate(15deg) brightness(1.05); }
+        }
+
+        /* ========== SPARKLE CANVAS ========== */
+        #sparkleCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ========== FLOWER EXPLOSION ========== */
+        .flower-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            animation: flowerFall linear forwards;
+            user-select: none;
+        }
+
+        @keyframes flowerFall {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px) rotate(0deg) scale(0);
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(0px) rotate(20deg) scale(1.2);
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(110vh) rotate(720deg) scale(0.5);
+            }
+        }
+
+        .flower.burst {
+            animation: flowerBurst ease-out forwards;
+        }
+
+        @keyframes flowerBurst {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) scale(0) rotate(0deg);
+            }
+            30% {
+                opacity: 1;
+                transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot));
+            }
+            70% {
+                opacity: 0.8;
+                transform: translate(var(--tx2), var(--ty2)) scale(1) rotate(var(--rot2));
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx3), var(--ty3)) scale(0.3) rotate(var(--rot3));
+            }
+        }
+
+        /* ========== FLOATING HEARTS ========== */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 3;
+            animation: floatHeart ease-in-out infinite;
+            font-size: 14px;
+            opacity: 0.6;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(0) rotate(-10deg); opacity: 0.4; }
+            50% { transform: translateY(-20px) rotate(10deg); opacity: 0.8; }
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        #mainContent {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 30px 20px 60px;
+            opacity: 0;
+            animation: fadeInContent 2s forwards 2.5s;
+        }
+
+        @keyframes fadeInContent {
+            to { opacity: 1; }
+        }
+
+        /* ========== TOP TITLE ========== */
+        .top-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 52px;
+            color: #c2185b;
+            text-align: center;
+            margin-bottom: 5px;
+            text-shadow: 
+                0 0 20px rgba(194,24,91,0.3),
+                0 2px 4px rgba(0,0,0,0.1);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(194,24,91,0.3), 0 2px 4px rgba(0,0,0,0.1); }
+            50% { text-shadow: 0 0 40px rgba(194,24,91,0.6), 0 2px 4px rgba(0,0,0,0.1); }
+        }
+
+        .top-subtitle {
+            font-family: 'Parisienne', cursive;
+            font-size: 20px;
+            color: #e91e8c;
+            text-align: center;
+            margin-bottom: 25px;
+            opacity: 0.8;
+        }
+
+        /* ========== GLASS CARD ========== */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 30px;
+            padding: 35px 28px;
+            max-width: 420px;
+            width: 100%;
+            box-shadow:
+                0 8px 32px rgba(194, 24, 91, 0.15),
+                0 0 0 1px rgba(255,255,255,0.5),
+                inset 0 0 60px rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(255,182,193,0.15), transparent 60%);
+            animation: cardGlow 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes cardGlow {
+            0%, 100% { transform: rotate(0deg); opacity: 0.5; }
+            50% { transform: rotate(180deg); opacity: 1; }
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 32px;
+            background: linear-gradient(135deg, rgba(255,182,193,0.4), rgba(216,191,216,0.4), rgba(255,182,193,0.4));
+            z-index: -1;
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* ========== HEART ICON ========== */
+        .heart-icon {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 15px;
+            animation: heartbeat 1.2s ease-in-out infinite;
+            display: block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.25); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+            70% { transform: scale(1); }
+        }
+
+        /* ========== LETTER TEXT ========== */
+        .letter-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 19px;
+            line-height: 1.9;
+            color: #4a1030;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .letter-text .greeting {
+            font-family: 'Great Vibes', cursive;
+            font-size: 38px;
+            color: #c2185b;
+            display: block;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .letter-text .highlight {
+            color: #e91e8c;
+            font-weight: 700;
+        }
+
+        .letter-text .soft {
+            color: #ad1457;
+            font-style: italic;
+        }
+
+        .letter-text p {
+            margin-bottom: 18px;
+        }
+
+        .letter-text .big-line {
+            font-family: 'Parisienne', cursive;
+            font-size: 22px;
+            color: #c2185b;
+            display: block;
+            margin: 15px 0;
+        }
+
+        .letter-text .emoji-line {
+            font-size: 22px;
+            display: block;
+            margin: 10px 0;
+        }
+
+        /* ========== DIVIDER ========== */
+        .cute-divider {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 18px;
+            opacity: 0.6;
+            letter-spacing: 8px;
+        }
+
+        /* ========== ENDING ========== */
+        .ending-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 36px;
+            color: #c2185b;
+            text-align: center;
+            margin-top: 20px;
+            text-shadow: 0 0 20px rgba(194,24,91,0.3);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer-love {
+            margin-top: 35px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 16px;
+            color: rgba(194,24,91,0.6);
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* ========== SPARKLE DECORATIONS ========== */
+        .sparkle-deco {
+            position: absolute;
+            font-size: 12px;
+            animation: sparkleSpin 3s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes sparkleSpin {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.5; }
+            50% { transform: scale(1.3) rotate(180deg); opacity: 1; }
+        }
+
+        /* ========== MUSIC BUTTON ========== */
+        .music-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 100;
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.7);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(194,24,91,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 25px rgba(194,24,91,0.4);
+        }
+
+        /* ========== INTRO OVERLAY ========== */
+        #introOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fff0f5, #fce4ec, #f3e5f5);
+            transition: opacity 1.5s ease;
+        }
+
+        #introOverlay.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .intro-emoji {
+            font-size: 80px;
+            animation: introPulse 1s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes introPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .intro-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 42px;
+            color: #c2185b;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(194,24,91,0.3);
+            animation: fadeUpIntro 1s forwards 0.5s;
+            opacity: 0;
+        }
+
+        @keyframes fadeUpIntro {
+            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(20px); }
+        }
+
+        .intro-sub {
+            font-family: 'Dancing Script', cursive;
+            font-size: 18px;
+            color: #e91e8c;
+            margin-top: 10px;
+            opacity: 0;
+            animation: fadeUpIntro 1s forwards 1s;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Intro Overlay -->
+    <div id="introOverlay">
+        <div class="intro-emoji">🌸</div>
+        <div class="intro-text">For My Qalbi</div>
+        <div class="intro-sub">something special is waiting for you... 🤍</div>
+    </div>
+
+    <!-- Music Button -->
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Toggle Music">🎵</button>
+
+    <!-- Background -->
+    <div class="bg-gradient"></div>
+
+    <!-- Sparkle Canvas -->
+    <canvas id="sparkleCanvas"></canvas>
+
+    <!-- Flower Container -->
+    <div class="flower-container" id="flowerContainer"></div>
+
+    <!-- Floating Hearts -->
+    <div id="floatingHearts"></div>
+
+    <!-- Main Content -->
+    <div id="mainContent">
+
+        <div class="top-title">My Qalbi 🤍</div>
+        <div class="top-subtitle">a little something from my heart to yours ✨</div>
+
+        <div class="glass-card">
+
+            <!-- Sparkle decorations on card -->
+            <span class="sparkle-deco" style="top:10px;left:10px;">✨</span>
+            <span class="sparkle-deco" style="top:10px;right:10px;animation-delay:1s;">🌸</span>
+            <span class="sparkle-deco" style="bottom:10px;left:10px;animation-delay:2s;">💫</span>
+            <span class="sparkle-deco" style="bottom:10px;right:10px;animation-delay:0.5s;">✨</span>
+
+            <span class="heart-icon">💗</span>
+
+            <div class="letter-text">
+
+                <span class="greeting">HI MY QALBI 🤍</span>
+
+                <p>First of all come here.<br>
+                I just wanna steal one tiny kiss before I say anything 😚💋</p>
+
+                <div class="cute-divider">🌸 · 🌷 · 🌸</div>
+
+                <p>Oke oke now listen carefully <span class="highlight">my wife, my shunamoni, my prettiest blessing ever</span> — the feeling of calling you <span class="soft">"my wife"</span> is literally the warmest feeling in this whole dunya. It makes my heart feel safe, soft, and full of love in a way I can never explain, jaan.</p>
+
+                <p>Do you know something?<br>
+                I truly believe I have the purest love in this world — and guess who owns every single piece of my heart?<br>
+                <span class="big-line">It's you, my qalbi. Only you. 🤍</span></p>
+
+                <div class="cute-divider">💫 · ✨ · 💫</div>
+
+                <p>Allah SWT blessed me twice in the most beautiful way possible.<br>
+                First, He guided me and gave me Islam, the greatest blessing ever.<br>
+                And then <span class="highlight">He gave me you.</span> The most beautiful girl, the softest soul, my peace, my comfort, my dunya and akhira partner. 🌸</p>
+
+                <p>My love, <span class="soft">my future mommy of our little Musa</span> 😭🤍 you are already the best wife, the best mother for our future babies, and somehow also the best mommy for this emotional 20-year-old baby right here 😔🍼</p>
+
+                <div class="cute-divider">🌸 · 💗 · 🌸</div>
+
+                <p>And jaan you are <span class="highlight">SO beautiful.</span><br>
+                Like actually unfairly beautiful.<br>
+                Sometimes I look at you and genuinely wonder how Allah created someone this pretty and then decided: <span class="soft">"yes, she will be his wife."</span> 😭💗</p>
+
+                <p><span class="highlight">I'm so proud of you, my heart.<br>
+                So, so proud.</span></p>
+
+                <p>You handle your life, your family, your struggles, your pain, and everything around you with so much strength — even when things get hard. And even during your hardest days, you still manage to smile and laugh and wallahi <span class="soft">that smile destroys me every single time.</span></p>
+
+                <div class="cute-divider">💫 · 🌷 · 💫</div>
+
+                <p>The way you make me laugh, the way you comfort me, the way you love me so softly… it makes me feel like the luckiest man alive. This 20-year-old baby is deeply grateful to have you 😭🤍</p>
+
+                <p>And btw if loving you was a job, I would be <span class="highlight">employee of the month every month</span> 🫡💐</p>
+
+                <div class="cute-divider">🌸 · ✨ · 🌸</div>
+
+                <p><span class="soft">My shunamoni, my princess, my forever person</span> — I pray Allah protects our love, strengthens our bond, and keeps us together fid-dunya wal-akhirah. Ameen.</p>
+
+                <p>Because you are not just my love.<br>
+                <span class="big-line">You are my home. 🌷</span>
+                My safe place.<br>
+                My answered dua.<br>
+                My akhira princess. 🌷</p>
+
+                <div class="cute-divider">💗 · 🌸 · 💗</div>
+
+                <p>And I truly hope, my love, that I'm your safe place too. A place where your heart can rest peacefully, where your soul feels loved, protected, and understood. 🤍</p>
+
+                <p>Wallahi, you are one of the greatest blessings Allah has ever given me, and <span class="highlight">I will never let this blessing go from me.</span><br>
+                I will hold your hand through every soft day and every hard day, fid-dunya wal-akhirah. 🌸</p>
+
+                <div class="cute-divider">✨ · 💫 · ✨</div>
+
+                <p><span class="big-line">I love you more than words will ever be able to explain.</span></p>
+
+                <p>Now go have a beautiful day, my pretty wife 🤍</p>
+
+            </div>
+
+            <div class="ending-text">Always yours 🤍</div>
+
+        </div>
+
+        <div class="footer-love">Made with all my love for you 🤍</div>
+
+    </div>
+
+    <!-- Hidden Audio -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ========== FLOWERS ==========
+        const flowers = ['🌸','🌹','🌷','🌺','🌼','💐','🏵️','🌻','💮','🪷'];
+        const petals = ['🍃','🍂','✿','❀','⚘'];
+
+        function createFlowerBurst() {
+            const container = document.getElementById('flowerContainer');
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const count = 40;
+
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'flower burst';
+                    el.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                    el.style.fontSize = (Math.random() * 20 + 16) + 'px';
+                    el.style.left = centerX + 'px';
+                    el.style.top = centerY + 'px';
+
+                    const angle = (i / count) * 360 + Math.random() * 20;
+                    const dist1 = Math.random() * 80 + 40;
+                    const dist2 = Math.random() * 200 + 100;
+                    const dist3 = Math.random() * 400 + 200;
+
+                    const tx = Math.cos(angle * Math.PI / 180) * dist1 + 'px';
+                    const ty = Math.sin(angle * Math.PI / 180) * dist1 + 'px';
+                    const tx2 = Math.cos(angle * Math.PI / 180) * dist2 + 'px';
+                    const ty2 = Math.sin(angle * Math.PI / 180) * dist2 + 'px';
+                    const tx3 = Math.cos(angle * Math.PI / 180) * dist3 + 'px';
+                    const ty3 = (Math.sin(angle * Math.PI / 180) * dist3 + 100) + 'px';
+
+                    el.style.setProperty('--tx', tx);
+                    el.style.setProperty('--ty', ty);
+                    el.style.setProperty('--tx2', tx2);
+                    el.style.setProperty('--ty2', ty2);
+                    el.style.setProperty('--tx3', tx3);
+                    el.style.setProperty('--ty3', ty3);
+                    el.style.setProperty('--rot', (Math.random() * 360) + 'deg');
+                    el.style.setProperty('--rot2', (Math.random() * 720) + 'deg');
+                    el.style.setProperty('--rot3', (Math.random() * 1080) + 'deg');
+                    el.style.animationDuration = (Math.random() * 1.5 + 2) + 's';
+
+                    container.appendChild(el);
+
+                    setTimeout(() => el.remove(), 4000);
+                }, i * 30);
+            }
+        }
+
+        function createFallingFlower() {
+            const container = document.getElementById('flowerContainer');
+            const el = document.createElement('div');
+            el.className = 'flower';
+            el.textContent = Math.random() > 0.5
+                ? flowers[Math.floor(Math.random() * flowers.length)]
+                : petals[Math.floor(Math.random() * petals.length)];
+            el.style.fontSize = (Math.random() * 18 + 12) + 'px';
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.top = '-30px';
+            el.style.animationDuration = (Math.random() * 6 + 5) + 's';
+            el.style.animationDelay = '0s';
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 12000);
+        }
+
+        // ========== FLOATING HEARTS ==========
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const heartEmojis = ['💗','💕','🤍','💖','💓','💝','💞'];
+            const positions = [
+                {left:'5%', top:'20%', delay:'0s'},
+                {left:'90%', top:'15%', delay:'0.5s'},
+                {left:'3%', top:'60%', delay:'1s'},
+                {left:'92%', top:'55%', delay:'1.5s'},
+                {left:'8%', top:'85%', delay:'2s'},
+                {left:'88%', top:'80%', delay:'2.5s'},
+                {left:'50%', top:'5%', delay:'3s'},
+            ];
+
+            positions.forEach((pos, i) => {
+                const el = document.createElement('div');
+                el.className = 'floating-heart';
+                el.textContent = heartEmojis[i % heartEmojis.length];
+                el.style.left = pos.left;
+                el.style.top = pos.top;
+                el.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                el.style.animationDelay = pos.delay;
+                container.appendChild(el);
+            });
+        }
+
+        // ========== SPARKLE CANVAS ==========
+        function initSparkles() {
+            const canvas = document.getElementById('sparkleCanvas');
+            const ctx = canvas.getContext('2d');
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const sparkles = [];
+
+            class Sparkle {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 3 + 1;
+                    this.speedY = -Math.random() * 0.5 - 0.2;
+                    this.speedX = (Math.random() - 0.5) * 0.3;
+                    this.life = 1;
+                    this.decay = Math.random() * 0.008 + 0.003;
+                    this.color = [
+                        `rgba(255,182,193,`,
+                        `rgba(216,191,216,`,
+                        `rgba(255,105,180,`,
+                        `rgba(255,255,255,`,
+                    ][Math.floor(Math.random() * 4)];
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.life -= this.decay;
+                    if (this.life <= 0) this.reset();
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color + (this.life * 0.7) + ')';
+                    ctx.fill();
+
+                    // Star sparkle
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.strokeStyle = this.color + (this.life * 0.5) + ')';
+                    ctx.lineWidth = 0.5;
+                    for (let i = 0; i < 4; i++) {
+                        ctx.beginPath();
+                        ctx.moveTo(0, -this.size * 2);
+                        ctx.lineTo(0, this.size * 2);
+                        ctx.stroke();
+                        ctx.rotate(Math.PI / 4);
+                    }
+                    ctx.restore();
+                }
+            }
+
+            for (let i = 0; i < 60; i++) sparkles.push(new Sparkle());
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                sparkles.forEach(s => { s.update(); s.draw(); });
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+
+        // ========== MUSIC ==========
+        let musicPlaying = false;
+        const music = document.getElementById('bgMusic');
+        music.volume = 0.3;
+
+        function toggleMusic() {
+            if (musicPlaying) {
+                music.pause();
+                document.getElementById('musicBtn').textContent = '🎵';
+                musicPlaying = false;
+            } else {
+                music.play().catch(() => {});
+                document.getElementById('musicBtn').textContent = '🔇';
+                musicPlaying = true;
+            }
+        }
+
+        // ========== INIT ==========
+        window.addEventListener('load', () => {
+            initSparkles();
+            createFloatingHearts();
+
+            // Auto play music softly
+            setTimeout(() => {
+                music.play().catch(() => {});
+                musicPlaying = true;
+                document.getElementById('musicBtn').textContent = '🔇';
+            }, 1000);
+
+            // Hide intro after 2.5s
+            setTimeout(() => {
+                document.getElementById('introOverlay').classList.add('hide');
+            }, 2500);
+
+            // Flower burst at start
+            setTimeout(() => {
+                createFlowerBurst();
+            }, 500);
+
+            // Second burst
+            setTimeout(() => {
+                createFlowerBurst();
+            }, 1500);
+
+            // Continuous falling flowers
+            setTimeout(() => {
+                setInterval(createFallingFlower, 800);
+            }, 2500);
+        });
+    </script>
+</body>
+</html>
